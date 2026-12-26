@@ -1,3 +1,37 @@
+# HotelOS — Hotel Management Microservices (English)
+
+**Author:** Xudoyyor Davronov | **Module:** Programming (BTEC)
+
+HotelOS is a microservices-based system for managing hotel operations: reception, billing, housekeeping, maintenance, room service and live monitoring. It uses Spring Boot, PostgreSQL, RabbitMQ and Redis. The Uzbek version and architecture diagram are below.
+
+## Architecture
+
+Seven independent services are exposed through an API Gateway and communicate using RabbitMQ events. See the [architecture diagram](#1-arxitektura) below.
+
+Gateway (8080) routes requests and checks JWTs; Auth (8083) handles registration, login and tokens; Reception (8081) manages guests, bookings, check-in/out and billing; Housekeeping (8082) manages cleaning queues and status; Room Service (9094) handles food and drink orders; Maintenance (8085) handles issues by priority; Dashboard (8086) provides live operations monitoring.
+
+## Technology
+
+Java 21 (Java 17 for Dashboard), Spring Boot 3.x/4.x, Spring Web, Data JPA, Security and Bean Validation; PostgreSQL 15 with a database per service; RabbitMQ 3 and Redis 7; JWT; WebSocket/STOMP (SockJS); Docker Compose, Gradle and Lombok.
+
+## Design and event flows
+
+The project demonstrates encapsulation in JPA entities, inheritance and polymorphism in the employee model, abstraction through service interfaces, event-driven messaging, queues, Java streams, validation and centralized exception handling.
+
+On checkout, Reception marks the room dirty and publishes `room.vacated`; Housekeeping creates a cleaning task. Cleaning start and completion events update the room status in Reception. Room Service publishes `order.charge` so Reception can add the charge to the guest's active booking. Services publish `dashboard.update` events and Dashboard sends updates to the browser over WebSocket.
+
+## Run locally
+
+Install Docker and Docker Compose, then run `docker compose up --build` from the repository root. This starts PostgreSQL, RabbitMQ, Redis and the seven services. On first startup, `init.sql` creates the service databases.
+
+Local API gateway: http://localhost:8080  
+Local dashboard: http://localhost:8086/LiveActionPanel.html  
+RabbitMQ management: http://localhost:15672
+
+Each service is an independent Gradle project with its own Dockerfile, build.gradle and application.properties. The repository's docker-compose.yml orchestrates the system.
+
+---
+
 # HotelOS — Mehmonxonani boshqarish mikroservis tizimi
 
 **Muallif:** Xudoyyor Davronov (240240)
