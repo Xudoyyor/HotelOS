@@ -4,6 +4,10 @@
 
 HotelOS is a microservices-based system for managing hotel operations: reception, billing, housekeeping, maintenance, room service and live monitoring. It uses Spring Boot, PostgreSQL, RabbitMQ and Redis. The Uzbek version and architecture diagram are below.
 
+**Contribution:** Xudoyyor Davronov committed the WebSocket/STOMP dashboard and Docker Compose configuration. See the [commit history](https://github.com/Xudoyyor/HotelOS/commits/main/).
+
+**Testing:** The [auth-service context-load test](auth-service/auth-service/src/test/java/com/hotelos/authservice/AuthServiceApplicationTests.java) uses Spring Boot and JUnit. It checks application context startup, not feature coverage.
+
 ## Architecture
 
 Seven independent services are exposed through an API Gateway and communicate using RabbitMQ events. See the [architecture diagram](#1-arxitektura) below.
